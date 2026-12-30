@@ -1,0 +1,810 @@
+{
+  "name": "TC-8",
+  "word_bits": 8,
+  "address_bits": 16,
+  "memory_bytes": 65536,
+  "registers": {
+    "A": 8,
+    "X": 8,
+    "Y": 8,
+    "PC": 16,
+    "SP": 16,
+    "FLAGS": 8
+  },
+  "flags": {
+    "Z": 1,
+    "N": 2,
+    "C": 4,
+    "V": 8,
+    "B": 16,
+    "H": 32
+  },
+  "clock_hz": 600000,
+  "cycles_per_frame": 10000,
+  "frame_hz": 60,
+  "stack_range": [
+    40960,
+    65535
+  ],
+  "modes": {
+    "IMP": "隐含操作数",
+    "IMM": "立即数",
+    "ABS": "绝对寻址",
+    "ABX": "绝对变址 X",
+    "ABY": "绝对变址 Y",
+    "IND": "内存间接寻址（addr16 处存放 2 字节小端目标地址）",
+    "REL": "相对寻址"
+  },
+  "opcodes": [
+    {
+      "op": 1,
+      "mnemonic": "LDA",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "A <- imm8"
+    },
+    {
+      "op": 2,
+      "mnemonic": "LDA",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "A <- mem[addr16]"
+    },
+    {
+      "op": 3,
+      "mnemonic": "LDA",
+      "mode": "ABX",
+      "len": 3,
+      "cycles": 4,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "A <- mem[(addr16 + X) & 0xFFFF]"
+    },
+    {
+      "op": 4,
+      "mnemonic": "LDA",
+      "mode": "ABY",
+      "len": 3,
+      "cycles": 4,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "A <- mem[(addr16 + Y) & 0xFFFF]"
+    },
+    {
+      "op": 5,
+      "mnemonic": "LDA",
+      "mode": "IND",
+      "len": 3,
+      "cycles": 5,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "ptr = mem16[addr16]; A <- mem[ptr]"
+    },
+    {
+      "op": 6,
+      "mnemonic": "LDX",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "X <- imm8"
+    },
+    {
+      "op": 7,
+      "mnemonic": "LDX",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "X <- mem[addr16]"
+    },
+    {
+      "op": 8,
+      "mnemonic": "LDY",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "Y <- imm8"
+    },
+    {
+      "op": 9,
+      "mnemonic": "LDY",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "Y <- mem[addr16]"
+    },
+    {
+      "op": 10,
+      "mnemonic": "STA",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "-",
+      "group": "数据传送",
+      "detail": "mem[addr16] <- A"
+    },
+    {
+      "op": 11,
+      "mnemonic": "STA",
+      "mode": "ABX",
+      "len": 3,
+      "cycles": 4,
+      "flags": "-",
+      "group": "数据传送",
+      "detail": "mem[(addr16 + X) & 0xFFFF] <- A"
+    },
+    {
+      "op": 12,
+      "mnemonic": "STA",
+      "mode": "ABY",
+      "len": 3,
+      "cycles": 4,
+      "flags": "-",
+      "group": "数据传送",
+      "detail": "mem[(addr16 + Y) & 0xFFFF] <- A"
+    },
+    {
+      "op": 13,
+      "mnemonic": "STA",
+      "mode": "IND",
+      "len": 3,
+      "cycles": 5,
+      "flags": "-",
+      "group": "数据传送",
+      "detail": "ptr = mem16[addr16]; mem[ptr] <- A"
+    },
+    {
+      "op": 14,
+      "mnemonic": "STX",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "-",
+      "group": "数据传送",
+      "detail": "mem[addr16] <- X"
+    },
+    {
+      "op": 15,
+      "mnemonic": "STY",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "-",
+      "group": "数据传送",
+      "detail": "mem[addr16] <- Y"
+    },
+    {
+      "op": 16,
+      "mnemonic": "TAX",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "X <- A"
+    },
+    {
+      "op": 17,
+      "mnemonic": "TAY",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "Y <- A"
+    },
+    {
+      "op": 18,
+      "mnemonic": "TXA",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "A <- X"
+    },
+    {
+      "op": 19,
+      "mnemonic": "TYA",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "数据传送",
+      "detail": "A <- Y"
+    },
+    {
+      "op": 32,
+      "mnemonic": "ADD",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A + imm8 (忽略进位输入)"
+    },
+    {
+      "op": 33,
+      "mnemonic": "ADD",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A + mem[addr16] (忽略进位输入)"
+    },
+    {
+      "op": 34,
+      "mnemonic": "ADC",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A + imm8 + C"
+    },
+    {
+      "op": 35,
+      "mnemonic": "ADC",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A + mem[addr16] + C"
+    },
+    {
+      "op": 36,
+      "mnemonic": "SUB",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A - imm8 (忽略借位输入)"
+    },
+    {
+      "op": 37,
+      "mnemonic": "SUB",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A - mem[addr16] (忽略借位输入)"
+    },
+    {
+      "op": 38,
+      "mnemonic": "SBC",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A - imm8 - (1 - C)"
+    },
+    {
+      "op": 39,
+      "mnemonic": "SBC",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A - mem[addr16] - (1 - C)"
+    },
+    {
+      "op": 40,
+      "mnemonic": "INCA",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A + 1"
+    },
+    {
+      "op": 41,
+      "mnemonic": "DECA",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "A <- A - 1"
+    },
+    {
+      "op": 42,
+      "mnemonic": "INX",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "算术运算",
+      "detail": "X <- (X + 1) & 0xFF"
+    },
+    {
+      "op": 43,
+      "mnemonic": "DEX",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "算术运算",
+      "detail": "X <- (X - 1) & 0xFF"
+    },
+    {
+      "op": 44,
+      "mnemonic": "INY",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "算术运算",
+      "detail": "Y <- (Y + 1) & 0xFF"
+    },
+    {
+      "op": 45,
+      "mnemonic": "DEY",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "算术运算",
+      "detail": "Y <- (Y - 1) & 0xFF"
+    },
+    {
+      "op": 46,
+      "mnemonic": "INC",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 4,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "mem[addr16] <- mem[addr16] + 1"
+    },
+    {
+      "op": 47,
+      "mnemonic": "DEC",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 4,
+      "flags": "ZNCVBH",
+      "group": "算术运算",
+      "detail": "mem[addr16] <- mem[addr16] - 1"
+    },
+    {
+      "op": 48,
+      "mnemonic": "AND",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "位运算",
+      "detail": "A <- A & imm8"
+    },
+    {
+      "op": 49,
+      "mnemonic": "AND",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZN",
+      "group": "位运算",
+      "detail": "A <- A & mem[addr16]"
+    },
+    {
+      "op": 50,
+      "mnemonic": "ORA",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "位运算",
+      "detail": "A <- A | imm8"
+    },
+    {
+      "op": 51,
+      "mnemonic": "ORA",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZN",
+      "group": "位运算",
+      "detail": "A <- A | mem[addr16]"
+    },
+    {
+      "op": 52,
+      "mnemonic": "EOR",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "位运算",
+      "detail": "A <- A ^ imm8"
+    },
+    {
+      "op": 53,
+      "mnemonic": "EOR",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZN",
+      "group": "位运算",
+      "detail": "A <- A ^ mem[addr16]"
+    },
+    {
+      "op": 54,
+      "mnemonic": "SHL",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZNC",
+      "group": "位运算",
+      "detail": "C <- bit7(A); A <- (A << 1) & 0xFF"
+    },
+    {
+      "op": 55,
+      "mnemonic": "SHR",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZNC",
+      "group": "位运算",
+      "detail": "C <- bit0(A); A <- A >> 1"
+    },
+    {
+      "op": 56,
+      "mnemonic": "ROL",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZNC",
+      "group": "位运算",
+      "detail": "新 C <- bit7(A); A <- ((A << 1) | 旧 C) & 0xFF"
+    },
+    {
+      "op": 57,
+      "mnemonic": "ROR",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZNC",
+      "group": "位运算",
+      "detail": "新 C <- bit0(A); A <- (A >> 1) | (旧 C << 7)"
+    },
+    {
+      "op": 58,
+      "mnemonic": "NOT",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "位运算",
+      "detail": "A <- ~A & 0xFF"
+    },
+    {
+      "op": 59,
+      "mnemonic": "BIT",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZN",
+      "group": "位运算",
+      "detail": "Z <- ((A & imm8) == 0); N <- bit7(imm8)"
+    },
+    {
+      "op": 64,
+      "mnemonic": "CMP",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZNCVBH",
+      "group": "比较与跳转",
+      "detail": "按 A - imm8 设标志，不改 A"
+    },
+    {
+      "op": 65,
+      "mnemonic": "CMP",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "ZNCVBH",
+      "group": "比较与跳转",
+      "detail": "按 A - mem[addr16] 设标志，不改 A"
+    },
+    {
+      "op": 66,
+      "mnemonic": "CPX",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZNCVBH",
+      "group": "比较与跳转",
+      "detail": "按 X - imm8 设标志，不改 X"
+    },
+    {
+      "op": 67,
+      "mnemonic": "CPY",
+      "mode": "IMM",
+      "len": 2,
+      "cycles": 2,
+      "flags": "ZNCVBH",
+      "group": "比较与跳转",
+      "detail": "按 Y - imm8 设标志，不改 Y"
+    },
+    {
+      "op": 68,
+      "mnemonic": "JZ",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "Z=1 时 PC <- PC + rel"
+    },
+    {
+      "op": 69,
+      "mnemonic": "JNZ",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "Z=0 时 PC <- PC + rel"
+    },
+    {
+      "op": 70,
+      "mnemonic": "JC",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "C=1 时 PC <- PC + rel"
+    },
+    {
+      "op": 71,
+      "mnemonic": "JNC",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "C=0 时 PC <- PC + rel"
+    },
+    {
+      "op": 72,
+      "mnemonic": "JB",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "B=1 时 PC <- PC + rel"
+    },
+    {
+      "op": 73,
+      "mnemonic": "JNB",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "B=0 时 PC <- PC + rel"
+    },
+    {
+      "op": 74,
+      "mnemonic": "JN",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "N=1 时 PC <- PC + rel"
+    },
+    {
+      "op": 75,
+      "mnemonic": "JNN",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "N=0 时 PC <- PC + rel"
+    },
+    {
+      "op": 76,
+      "mnemonic": "JV",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "V=1 时 PC <- PC + rel"
+    },
+    {
+      "op": 77,
+      "mnemonic": "JNV",
+      "mode": "REL",
+      "len": 2,
+      "cycles": 2,
+      "flags": "-",
+      "group": "比较与跳转",
+      "detail": "V=0 时 PC <- PC + rel"
+    },
+    {
+      "op": 80,
+      "mnemonic": "JMP",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "-",
+      "group": "跳转与子程序",
+      "detail": "PC <- addr16"
+    },
+    {
+      "op": 81,
+      "mnemonic": "JMP",
+      "mode": "IND",
+      "len": 3,
+      "cycles": 5,
+      "flags": "-",
+      "group": "跳转与子程序",
+      "detail": "PC <- mem16[addr16]"
+    },
+    {
+      "op": 96,
+      "mnemonic": "CALL",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 5,
+      "flags": "-",
+      "group": "跳转与子程序",
+      "detail": "push16(PC + 3); PC <- addr16"
+    },
+    {
+      "op": 97,
+      "mnemonic": "RET",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 5,
+      "flags": "-",
+      "group": "跳转与子程序",
+      "detail": "PC <- pop16()"
+    },
+    {
+      "op": 112,
+      "mnemonic": "PHA",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 3,
+      "flags": "-",
+      "group": "栈操作",
+      "detail": "push(A)"
+    },
+    {
+      "op": 113,
+      "mnemonic": "PLA",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 4,
+      "flags": "ZN",
+      "group": "栈操作",
+      "detail": "A <- pop()"
+    },
+    {
+      "op": 114,
+      "mnemonic": "PHX",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 3,
+      "flags": "-",
+      "group": "栈操作",
+      "detail": "push(X)"
+    },
+    {
+      "op": 115,
+      "mnemonic": "PLX",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 4,
+      "flags": "ZN",
+      "group": "栈操作",
+      "detail": "X <- pop()"
+    },
+    {
+      "op": 116,
+      "mnemonic": "PHY",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 3,
+      "flags": "-",
+      "group": "栈操作",
+      "detail": "push(Y)"
+    },
+    {
+      "op": 117,
+      "mnemonic": "PLY",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 4,
+      "flags": "ZN",
+      "group": "栈操作",
+      "detail": "Y <- pop()"
+    },
+    {
+      "op": 118,
+      "mnemonic": "PHF",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 3,
+      "flags": "-",
+      "group": "栈操作",
+      "detail": "push(FLAGS & 0x3F)"
+    },
+    {
+      "op": 119,
+      "mnemonic": "PLF",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 4,
+      "flags": "ZNCVBH",
+      "group": "栈操作",
+      "detail": "FLAGS <- pop() & 0x3F"
+    },
+    {
+      "op": 128,
+      "mnemonic": "IN",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 3,
+      "flags": "ZN",
+      "group": "输入输出与停机",
+      "detail": "A <- mem[0x9000]；读后清零"
+    },
+    {
+      "op": 129,
+      "mnemonic": "OUT",
+      "mode": "ABS",
+      "len": 3,
+      "cycles": 3,
+      "flags": "-",
+      "group": "输入输出与停机",
+      "detail": "mem[addr16] <- A（内存映射输出端口，含显存）"
+    },
+    {
+      "op": 144,
+      "mnemonic": "HLT",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 1,
+      "flags": "-",
+      "group": "输入输出与停机",
+      "detail": "停机"
+    },
+    {
+      "op": 145,
+      "mnemonic": "NOP",
+      "mode": "IMP",
+      "len": 1,
+      "cycles": 1,
+      "flags": "-",
+      "group": "输入输出与停机",
+      "detail": "空操作"
+    }
+  ]
+}
