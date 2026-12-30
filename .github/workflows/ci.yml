@@ -1,0 +1,72 @@
+name: TC-8 CI and Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tc8-pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Regenerate artifacts and verify no drift
+        run: |
+          python tools/gen_isa.py
+          python tools/gen_font.py
+          python tools/gen_vectors.py
+          python tools/build_frontend.py
+          git diff --exit-code -- isa.json docs/ISA.md programs/font8x8.inc tests/vectors.json index.html
+
+      - name: Run vector consistency tests (Python vs JavaScript)
+        run: python tests/test_consistency.py
+
+      - name: Run assembly program functional tests
+        run: python tests/test_programs.py
+
+      - name: Run full-program parity tests (Python vs JavaScript)
+        run: python tests/test_program_parity.py
+
+      - name: Check JavaScript 10000-cycles-per-frame performance
+        run: node tests/bench_js.js
+
+      - name: Check generated artifacts and single-file index.html
+        run: python tools/check_generated.py
+
+  deploy-pages:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare site directory
+        run: |
+          mkdir -p site
+          cp index.html site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

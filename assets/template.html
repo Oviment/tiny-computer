@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TC-8 · 8 位计算机</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel2: #1c232d;
+    --line: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --amber: #d29922;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px;
+    background: var(--bg); color: var(--text);
+    font: 14px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: 0.5px; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  button {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 7px 13px; cursor: pointer; font: inherit;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: #1f6feb; border-color: #388bfd; color: #fff; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+  .layout { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .screen-box {
+    background: #000; border: 2px solid var(--line); border-radius: 8px;
+    padding: 10px; display: inline-block; width: 100%; text-align: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #000; display: block; margin: 0 auto;
+    border: 1px solid #222;
+  }
+  .keys {
+    margin-top: 10px; color: var(--muted); font-size: 12px;
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+  }
+  kbd {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 6px; color: var(--text); font: 12px monospace;
+  }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .regs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+  .reg { display: flex; justify-content: space-between; font-family: Consolas, monospace; font-size: 13px; }
+  .reg .k { color: var(--muted); }
+  .reg .v { color: var(--text); }
+  .flags { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .flag {
+    font-family: Consolas, monospace; font-size: 12px; padding: 2px 7px;
+    border: 1px solid var(--line); border-radius: 4px; color: var(--muted);
+  }
+  .flag.on { border-color: var(--green); color: var(--green); background: #122a1b; }
+  .cur {
+    margin-top: 10px; padding: 7px 9px; background: var(--panel2);
+    border-radius: 5px; font-family: Consolas, monospace; font-size: 13px;
+    word-break: break-all;
+  }
+  .trace-title { margin: 14px 0 6px; font-size: 13px; color: var(--muted); }
+  table.trace { width: 100%; border-collapse: collapse; font: 12px Consolas, monospace; }
+  table.trace th, table.trace td { text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--line); }
+  table.trace th { color: var(--muted); font-weight: 500; }
+  table.trace td:first-child { color: var(--accent); }
+  .status { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  .status b { color: var(--green); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>TC-8 8 位计算机</h1>
+    <span class="sub">自定 ISA · 77 条指令 · 64KB 内存 · 64×32 单色显存 · 600 kHz / 60 fps</span>
+  </header>
+
+  <div class="bar">
+    <span style="color:var(--muted)">程序：</span>
+    <button id="btn-selftest" data-prog="selftest">开机自检</button>
+    <button id="btn-scroll" data-prog="scroll">滚动文字</button>
+    <button id="btn-snake" data-prog="snake">贪吃蛇</button>
+    <span class="sep"></span>
+    <button id="btn-pause">暂停</button>
+    <button id="btn-step">单步执行</button>
+    <button id="btn-reset">重新加载</button>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="screen-box">
+        <canvas id="screen" width="64" height="32"></canvas>
+        <div class="keys">
+          <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 转向</span>
+          <span><kbd>空格</kbd> 死亡后重开</span>
+        </div>
+      </div>
+      <div class="status" id="perf">状态：</div>
+    </div>
+
+    <div class="panel">
+      <h2>调试面板</h2>
+      <div class="regs">
+        <div class="reg"><span class="k">PC</span><span class="v" id="r-pc">0000</span></div>
+        <div class="reg"><span class="k">SP</span><span class="v" id="r-sp">FFFF</span></div>
+        <div class="reg"><span class="k">A</span><span class="v" id="r-a">00</span></div>
+        <div class="reg"><span class="k">X</span><span class="v" id="r-x">00</span></div>
+        <div class="reg"><span class="k">Y</span><span class="v" id="r-y">00</span></div>
+        <div class="reg"><span class="k">FLAGS</span><span class="v" id="r-f">00</span></div>
+        <div class="reg"><span class="k">周期</span><span class="v" id="r-cyc">0</span></div>
+        <div class="reg"><span class="k">帧计数</span><span class="v" id="r-frame">00</span></div>
+      </div>
+      <div class="flags" id="flags">
+        <span class="flag" data-bit="1">Z</span>
+        <span class="flag" data-bit="2">N</span>
+        <span class="flag" data-bit="4">C</span>
+        <span class="flag" data-bit="8">V</span>
+        <span class="flag" data-bit="16">B</span>
+        <span class="flag" data-bit="32">H</span>
+      </div>
+      <div class="cur" id="cur-insn">当前指令：—</div>
+      <div class="trace-title">最近 16 条指令的执行轨迹</div>
+      <table class="trace">
+        <thead><tr><th>PC</th><th>指令</th><th>周期</th><th>A</th><th>FLAGS</th></tr></thead>
+        <tbody id="trace-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+/*__EMU_JS__*/
+</script>
+<script>
+"use strict";
+const ISA_SPEC = __ISA_JSON__;
+const PROG_BINS = __BINS_JSON__;
+const { TC8 } = createTC8(ISA_SPEC);
+
+function b64ToBytes(b64) {
+  const raw = atob(b64);
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+const BIN = {};
+for (const k of Object.keys(PROG_BINS)) BIN[k] = b64ToBytes(PROG_BINS[k]);
+
+const canvas = document.getElementById("screen");
+const ctx = canvas.getContext("2d", { alpha: false });
+const img = ctx.createImageData(64, 32);
+const pixelData = img.data;
+// 单色显存配色：熄灭 #08110b，点亮 #d9ffe0
+for (let p = 0; p < 64 * 32; p++) {
+  const o = p * 4;
+  pixelData[o] = 8; pixelData[o + 1] = 17; pixelData[o + 2] = 11; pixelData[o + 3] = 255;
+}
+
+let cpu = null;
+let currentProg = "snake";
+let paused = false;
+const traceBuf = new Array(16);
+let traceHead = 0, traceCount = 0;
+let lastTick = 0;
+let fpsSamples = [];
+let lastFrameMs = 0;
+const FLAG_BITS = [1, 2, 4, 8, 16, 32];
+const KEYMAP = {
+  ArrowUp: 1, ArrowDown: 2, ArrowLeft: 3, ArrowRight: 4, " ": 5, Spacebar: 5,
+};
+
+function fitCanvas() {
+  const availW = Math.max(128, document.documentElement.clientWidth - 60);
+  const scale = Math.max(2, Math.min(16, Math.floor(Math.min(availW / 64, 440 / 32))));
+  canvas.style.width = (64 * scale) + "px";
+  canvas.style.height = (32 * scale) + "px";
+}
+window.addEventListener("resize", fitCanvas);
+fitCanvas();
+
+function loadProgram(id) {
+  currentProg = id;
+  cpu = new TC8();
+  if (id === "selftest") {
+    cpu.load(BIN.selftest, 0x0000);
+    cpu.load(BIN.snake, 0x1000);   // 自检结束跳转到主程序（贪吃蛇）
+  } else {
+    cpu.load(BIN[id], 0x0000);
+  }
+  traceHead = 0; traceCount = 0;
+  const origStep = cpu.step.bind(cpu);
+  cpu.step = function () {
+    const t = origStep();
+    if (t) {
+      traceBuf[traceHead] = { pc: t.pc, disasm: t.disasm, cycles: t.cycles,
+                              a: cpu.A, flags: cpu.flags };
+      traceHead = (traceHead + 1) & 15;
+      if (traceCount < 16) traceCount++;
+    }
+    return t;
+  };
+  fpsSamples = [];
+  lastTick = 0;
+  paused = false;
+  document.getElementById("btn-pause").textContent = "暂停";
+  for (const b of document.querySelectorAll("button[data-prog]")) {
+    b.classList.toggle("active", b.dataset.prog === id);
+  }
+  render();
+  updateDebug();
+}
+
+function render() {
+  const mem = cpu.mem;
+  for (let row = 0; row < 32; row++) {
+    const base = 0x8000 + row * 8;
+    for (let colByte = 0; colByte < 8; colByte++) {
+      const b = mem[base + colByte];
+      let o = (row * 64 + colByte * 8) * 4;
+      for (let bit = 7; bit >= 0; bit--) {
+        if (b & (1 << bit)) {
+          pixelData[o] = 217; pixelData[o + 1] = 255; pixelData[o + 2] = 224;
+        } else {
+          pixelData[o] = 8; pixelData[o + 1] = 17; pixelData[o + 2] = 11;
+        }
+        o += 4;
+      }
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+function hex(n, len) { return (n & 0xFFFF).toString(16).toUpperCase().padStart(len, "0"); }
+
+function updateDebug() {
+  document.getElementById("r-pc").textContent = hex(cpu.PC, 4);
+  document.getElementById("r-sp").textContent = hex(cpu.SP, 4);
+  document.getElementById("r-a").textContent = hex(cpu.A, 2);
+  document.getElementById("r-x").textContent = hex(cpu.X, 2);
+  document.getElementById("r-y").textContent = hex(cpu.Y, 2);
+  document.getElementById("r-f").textContent = hex(cpu.flags, 2);
+  document.getElementById("r-cyc").textContent = String(cpu.cycles);
+  document.getElementById("r-frame").textContent = hex(cpu.mem[0x9001], 2);
+  for (const el of document.querySelectorAll("#flags .flag")) {
+    el.classList.toggle("on", (cpu.flags & Number(el.dataset.bit)) !== 0);
+  }
+  document.getElementById("cur-insn").textContent =
+    "当前指令：$" + hex(cpu.PC, 4) + "  " + cpu.disasmAt(cpu.PC) +
+    (cpu.halted ? (cpu.fault ? "  [故障: " + cpu.fault + "]" : "  [停机]") : "");
+
+  const tb = document.getElementById("trace-body");
+  tb.textContent = "";
+  for (let n = 0; n < traceCount; n++) {
+    const t = traceBuf[(traceHead - 1 - n + 16) & 15];
+    const tr = document.createElement("tr");
+    for (const cell of ["$" + hex(t.pc, 4), t.disasm, String(t.cycles),
+                        hex(t.a, 2), hex(t.flags, 2)]) {
+      const td = document.createElement("td");
+      td.textContent = cell;
+      tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  }
+  const fps = fpsSamples.length
+    ? (fpsSamples.reduce((a, b) => a + b, 0) / fpsSamples.length).toFixed(1) : "0.0";
+  document.getElementById("perf").textContent =
+    "状态：" + (paused ? "已暂停" : "运行中") +
+    " ｜ 实测帧率 " + fps + " fps ｜ 单帧 10000 周期耗时 " + lastFrameMs.toFixed(2) + " ms" +
+    " ｜ 故障 " + (cpu.fault || "无");
+}
+
+function stepOne() {
+  if (cpu.halted) return;
+  cpu.step();
+  render();
+  updateDebug();
+}
+
+function loop(ts) {
+  requestAnimationFrame(loop);
+  if (!lastTick) lastTick = ts - 17;
+  const dt = ts - lastTick;
+  if (dt < 15.5) return;                 // 在 120Hz 屏幕上保持 60 帧/秒
+  lastTick = ts;
+  if (!paused && !cpu.halted) {
+    const t0 = performance.now();
+    cpu.run(10000);                       // 每帧 10000 周期
+    lastFrameMs = performance.now() - t0;
+    if (dt > 0) {
+      fpsSamples.push(1000 / dt);
+      if (fpsSamples.length > 60) fpsSamples.shift();
+    }
+  }
+  render();
+  updateDebug();
+}
+
+document.querySelectorAll("button[data-prog]").forEach(btn => {
+  btn.addEventListener("click", () => { loadProgram(btn.dataset.prog); });
+});
+document.getElementById("btn-pause").addEventListener("click", () => {
+  paused = !paused;
+  document.getElementById("btn-pause").textContent = paused ? "继续" : "暂停";
+  lastTick = 0;
+  updateDebug();
+});
+document.getElementById("btn-step").addEventListener("click", () => {
+  paused = true;
+  document.getElementById("btn-pause").textContent = "继续";
+  stepOne();
+});
+document.getElementById("btn-reset").addEventListener("click", () => {
+  loadProgram(currentProg);
+});
+window.addEventListener("keydown", (e) => {
+  const code = KEYMAP[e.key];
+  if (code === undefined) return;
+  e.preventDefault();
+  if (code === 5 && e.repeat) return;
+  cpu.pressKey(code);
+});
+
+loadProgram("snake");
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

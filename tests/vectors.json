@@ -1,0 +1,3119 @@
+{
+ "version": 1,
+ "vectors": [
+  {
+   "name": "LDA_IMM",
+   "load_at": 0,
+   "program": [
+    1,
+    66
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 0,
+    "mem": {}
+   }
+  },
+  {
+   "name": "LDA_ABS",
+   "load_at": 0,
+   "program": [
+    2,
+    0,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41216,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 0,
+    "mem": {
+     "41216": 119
+    }
+   }
+  },
+  {
+   "name": "LDA_ABX",
+   "load_at": 0,
+   "program": [
+    3,
+    0,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41219,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 0,
+    "X": 3,
+    "mem": {
+     "41219": 136
+    }
+   }
+  },
+  {
+   "name": "LDA_ABY",
+   "load_at": 0,
+   "program": [
+    4,
+    0,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41218,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 0,
+    "Y": 2,
+    "mem": {
+     "41218": 153
+    }
+   }
+  },
+  {
+   "name": "LDA_IND",
+   "load_at": 0,
+   "program": [
+    5,
+    0,
+    160
+   ],
+   "steps": 1,
+   "watch": [
+    40960,
+    40961,
+    41488,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 0,
+    "mem": {
+     "40960": 16,
+     "40961": 162,
+     "41488": 92
+    }
+   }
+  },
+  {
+   "name": "LDX_IMM",
+   "load_at": 0,
+   "program": [
+    6,
+    19
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "X": 0,
+    "mem": {}
+   }
+  },
+  {
+   "name": "LDX_ABS",
+   "load_at": 0,
+   "program": [
+    7,
+    1,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41217,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "X": 0,
+    "mem": {
+     "41217": 33
+    }
+   }
+  },
+  {
+   "name": "LDY_IMM",
+   "load_at": 0,
+   "program": [
+    8,
+    9
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "Y": 0,
+    "mem": {}
+   }
+  },
+  {
+   "name": "LDY_ABS",
+   "load_at": 0,
+   "program": [
+    9,
+    2,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41218,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "Y": 0,
+    "mem": {
+     "41218": 52
+    }
+   }
+  },
+  {
+   "name": "STA_ABS",
+   "load_at": 0,
+   "program": [
+    10,
+    0,
+    128
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 171,
+    "mem": {}
+   }
+  },
+  {
+   "name": "STA_ABX",
+   "load_at": 0,
+   "program": [
+    11,
+    0,
+    128
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 205,
+    "X": 5,
+    "mem": {}
+   }
+  },
+  {
+   "name": "STA_ABY",
+   "load_at": 0,
+   "program": [
+    12,
+    0,
+    128
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 239,
+    "Y": 7,
+    "mem": {}
+   }
+  },
+  {
+   "name": "STA_IND",
+   "load_at": 0,
+   "program": [
+    13,
+    16,
+    160
+   ],
+   "steps": 1,
+   "watch": [
+    40976,
+    40977,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 58,
+    "mem": {
+     "40976": 0,
+     "40977": 128
+    }
+   }
+  },
+  {
+   "name": "STX_ABS",
+   "load_at": 0,
+   "program": [
+    14,
+    0,
+    162
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "X": 86,
+    "mem": {}
+   }
+  },
+  {
+   "name": "STY_ABS",
+   "load_at": 0,
+   "program": [
+    15,
+    1,
+    162
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "Y": 120,
+    "mem": {}
+   }
+  },
+  {
+   "name": "TAX",
+   "load_at": 0,
+   "program": [
+    16
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 145,
+    "mem": {}
+   },
+   "expect_final": {
+    "A": 145,
+    "X": 145,
+    "FLAGS": 2
+   }
+  },
+  {
+   "name": "TAY",
+   "load_at": 0,
+   "program": [
+    17
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 130,
+    "mem": {}
+   }
+  },
+  {
+   "name": "TXA",
+   "load_at": 0,
+   "program": [
+    18
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "X": 99,
+    "mem": {}
+   }
+  },
+  {
+   "name": "TYA",
+   "load_at": 0,
+   "program": [
+    19
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "Y": 84,
+    "mem": {}
+   }
+  },
+  {
+   "name": "ADD_IMM",
+   "load_at": 0,
+   "program": [
+    32,
+    16
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 32,
+    "mem": {}
+   },
+   "expect_final": {
+    "A": 48,
+    "FLAGS": 0
+   }
+  },
+  {
+   "name": "ADD_ABS",
+   "load_at": 0,
+   "program": [
+    33,
+    16,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41232,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 48,
+    "mem": {
+     "41232": 18
+    }
+   }
+  },
+  {
+   "name": "ADC_IMM",
+   "load_at": 0,
+   "program": [
+    34,
+    16
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 32,
+    "FLAGS": 4,
+    "mem": {}
+   }
+  },
+  {
+   "name": "ADC_ABS",
+   "load_at": 0,
+   "program": [
+    35,
+    16,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41232,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 48,
+    "FLAGS": 4,
+    "mem": {
+     "41232": 18
+    }
+   }
+  },
+  {
+   "name": "SUB_IMM",
+   "load_at": 0,
+   "program": [
+    36,
+    16
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 32,
+    "mem": {}
+   },
+   "expect_final": {
+    "A": 16,
+    "FLAGS": 4
+   }
+  },
+  {
+   "name": "SUB_ABS",
+   "load_at": 0,
+   "program": [
+    37,
+    16,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41232,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 48,
+    "mem": {
+     "41232": 18
+    }
+   }
+  },
+  {
+   "name": "SBC_IMM",
+   "load_at": 0,
+   "program": [
+    38,
+    16
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 32,
+    "FLAGS": 0,
+    "mem": {}
+   }
+  },
+  {
+   "name": "SBC_ABS",
+   "load_at": 0,
+   "program": [
+    39,
+    16,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41232,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 48,
+    "FLAGS": 0,
+    "mem": {
+     "41232": 18
+    }
+   }
+  },
+  {
+   "name": "INCA",
+   "load_at": 0,
+   "program": [
+    40
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 65,
+    "mem": {}
+   }
+  },
+  {
+   "name": "DECA",
+   "load_at": 0,
+   "program": [
+    41
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 65,
+    "mem": {}
+   }
+  },
+  {
+   "name": "INX",
+   "load_at": 0,
+   "program": [
+    42
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "X": 254,
+    "mem": {}
+   }
+  },
+  {
+   "name": "DEX",
+   "load_at": 0,
+   "program": [
+    43
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "X": 1,
+    "mem": {}
+   }
+  },
+  {
+   "name": "INY",
+   "load_at": 0,
+   "program": [
+    44
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "Y": 254,
+    "mem": {}
+   }
+  },
+  {
+   "name": "DEY",
+   "load_at": 0,
+   "program": [
+    45
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "Y": 1,
+    "mem": {}
+   }
+  },
+  {
+   "name": "INC_ABS",
+   "load_at": 0,
+   "program": [
+    46,
+    16,
+    162
+   ],
+   "steps": 1,
+   "watch": [
+    41488,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 0,
+    "mem": {
+     "41488": 15
+    }
+   }
+  },
+  {
+   "name": "DEC_ABS",
+   "load_at": 0,
+   "program": [
+    47,
+    16,
+    162
+   ],
+   "steps": 1,
+   "watch": [
+    41488,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 0,
+    "mem": {
+     "41488": 16
+    }
+   }
+  },
+  {
+   "name": "AND_IMM",
+   "load_at": 0,
+   "program": [
+    48,
+    15
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 240,
+    "mem": {}
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 1
+   }
+  },
+  {
+   "name": "AND_ABS",
+   "load_at": 0,
+   "program": [
+    49,
+    16,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41232,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 240,
+    "mem": {
+     "41232": 60
+    }
+   }
+  },
+  {
+   "name": "ORA_IMM",
+   "load_at": 0,
+   "program": [
+    50,
+    15
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 240,
+    "mem": {}
+   },
+   "expect_final": {
+    "A": 255,
+    "FLAGS": 2
+   }
+  },
+  {
+   "name": "ORA_ABS",
+   "load_at": 0,
+   "program": [
+    51,
+    16,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41232,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 240,
+    "mem": {
+     "41232": 60
+    }
+   }
+  },
+  {
+   "name": "EOR_IMM",
+   "load_at": 0,
+   "program": [
+    52,
+    15
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 240,
+    "mem": {}
+   },
+   "expect_final": {
+    "A": 255,
+    "FLAGS": 2
+   }
+  },
+  {
+   "name": "EOR_ABS",
+   "load_at": 0,
+   "program": [
+    53,
+    16,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41232,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 240,
+    "mem": {
+     "41232": 60
+    }
+   }
+  },
+  {
+   "name": "SHL",
+   "load_at": 0,
+   "program": [
+    54
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 129,
+    "mem": {}
+   }
+  },
+  {
+   "name": "SHR",
+   "load_at": 0,
+   "program": [
+    55
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 129,
+    "mem": {}
+   }
+  },
+  {
+   "name": "ROL",
+   "load_at": 0,
+   "program": [
+    56
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 129,
+    "FLAGS": 4,
+    "mem": {}
+   }
+  },
+  {
+   "name": "ROR",
+   "load_at": 0,
+   "program": [
+    57
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 129,
+    "FLAGS": 4,
+    "mem": {}
+   }
+  },
+  {
+   "name": "NOT",
+   "load_at": 0,
+   "program": [
+    58
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 15,
+    "mem": {}
+   },
+   "expect_final": {
+    "A": 240,
+    "FLAGS": 2
+   }
+  },
+  {
+   "name": "BIT_IMM",
+   "load_at": 0,
+   "program": [
+    59,
+    128
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 128,
+    "mem": {}
+   }
+  },
+  {
+   "name": "CMP_IMM",
+   "load_at": 0,
+   "program": [
+    64,
+    32
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 32,
+    "mem": {}
+   }
+  },
+  {
+   "name": "CMP_ABS",
+   "load_at": 0,
+   "program": [
+    65,
+    16,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    41232,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 32,
+    "mem": {
+     "41232": 16
+    }
+   }
+  },
+  {
+   "name": "CPX_IMM",
+   "load_at": 0,
+   "program": [
+    66,
+    32
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "X": 32,
+    "mem": {}
+   }
+  },
+  {
+   "name": "CPY_IMM",
+   "load_at": 0,
+   "program": [
+    67,
+    32
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "Y": 32,
+    "mem": {}
+   }
+  },
+  {
+   "name": "JMP_ABS",
+   "load_at": 0,
+   "program": [
+    80,
+    160,
+    0
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "mem": {}
+   }
+  },
+  {
+   "name": "JMP_IND",
+   "load_at": 0,
+   "program": [
+    81,
+    0,
+    160
+   ],
+   "steps": 1,
+   "watch": [
+    40960,
+    40961,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "mem": {
+     "40960": 48,
+     "40961": 0
+    }
+   }
+  },
+  {
+   "name": "CALL_ABS",
+   "load_at": 0,
+   "program": [
+    96,
+    160,
+    0
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "mem": {}
+   }
+  },
+  {
+   "name": "RET",
+   "load_at": 0,
+   "program": [
+    97
+   ],
+   "steps": 1,
+   "watch": [
+    65535,
+    65534,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "mem": {
+     "65535": 32,
+     "65534": 0
+    }
+   }
+  },
+  {
+   "name": "PHA",
+   "load_at": 0,
+   "program": [
+    112
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 90,
+    "mem": {}
+   }
+  },
+  {
+   "name": "PLA",
+   "load_at": 0,
+   "program": [
+    113
+   ],
+   "steps": 1,
+   "watch": [
+    65535,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "mem": {
+     "65535": 90
+    }
+   }
+  },
+  {
+   "name": "PHX",
+   "load_at": 0,
+   "program": [
+    114
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "X": 107,
+    "mem": {}
+   }
+  },
+  {
+   "name": "PLX",
+   "load_at": 0,
+   "program": [
+    115
+   ],
+   "steps": 1,
+   "watch": [
+    65535,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "mem": {
+     "65535": 107
+    }
+   }
+  },
+  {
+   "name": "PHY",
+   "load_at": 0,
+   "program": [
+    116
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "Y": 124,
+    "mem": {}
+   }
+  },
+  {
+   "name": "PLY",
+   "load_at": 0,
+   "program": [
+    117
+   ],
+   "steps": 1,
+   "watch": [
+    65535,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "mem": {
+     "65535": 124
+    }
+   }
+  },
+  {
+   "name": "PHF",
+   "load_at": 0,
+   "program": [
+    118
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "FLAGS": 63,
+    "mem": {}
+   }
+  },
+  {
+   "name": "PLF",
+   "load_at": 0,
+   "program": [
+    119
+   ],
+   "steps": 1,
+   "watch": [
+    65535,
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "mem": {
+     "65535": 37
+    }
+   }
+  },
+  {
+   "name": "IN",
+   "load_at": 0,
+   "program": [
+    128
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "key": 3,
+    "mem": {}
+   },
+   "expect_final": {
+    "A": 3,
+    "FLAGS": 0
+   }
+  },
+  {
+   "name": "OUT",
+   "load_at": 0,
+   "program": [
+    129,
+    1,
+    128
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 93,
+    "mem": {}
+   }
+  },
+  {
+   "name": "HLT",
+   "load_at": 0,
+   "program": [
+    144
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "mem": {}
+   },
+   "expect_final": {
+    "halted": true,
+    "fault": null
+   }
+  },
+  {
+   "name": "NOP",
+   "load_at": 0,
+   "program": [
+    145
+   ],
+   "steps": 1,
+   "watch": [
+    "8000",
+    "8001",
+    "A200",
+    "A201",
+    "A210",
+    "FFFF"
+   ],
+   "init": {
+    "A": 17,
+    "mem": {}
+   }
+  },
+  {
+   "name": "ADD_FF_plus_1_carry_zero_half",
+   "load_at": 0,
+   "program": [
+    32,
+    1
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 255,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 37
+   }
+  },
+  {
+   "name": "ADD_7F_plus_1_overflow",
+   "load_at": 0,
+   "program": [
+    32,
+    1
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 127,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 128,
+    "FLAGS": 42
+   }
+  },
+  {
+   "name": "ADD_80_plus_80_carry_overflow",
+   "load_at": 0,
+   "program": [
+    32,
+    128
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 128,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 13
+   }
+  },
+  {
+   "name": "ADD_preserves_B_and_H",
+   "load_at": 0,
+   "program": [
+    32,
+    0
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 1,
+    "FLAGS": 63
+   },
+   "expect_final": {
+    "A": 1,
+    "FLAGS": 0
+   }
+  },
+  {
+   "name": "ADC_carry_in_1",
+   "load_at": 0,
+   "program": [
+    34,
+    1
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 254,
+    "FLAGS": 4
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 37
+   }
+  },
+  {
+   "name": "ADC_carry_in_0",
+   "load_at": 0,
+   "program": [
+    34,
+    1
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 254,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 255,
+    "FLAGS": 2
+   }
+  },
+  {
+   "name": "SUB_0_minus_1_borrow",
+   "load_at": 0,
+   "program": [
+    36,
+    1
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 0,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 255,
+    "FLAGS": 50
+   }
+  },
+  {
+   "name": "SUB_80_minus_1_overflow",
+   "load_at": 0,
+   "program": [
+    36,
+    1
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 128,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 127,
+    "FLAGS": 44
+   }
+  },
+  {
+   "name": "SUB_equal_zero_no_borrow",
+   "load_at": 0,
+   "program": [
+    36,
+    66
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 66,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 5
+   }
+  },
+  {
+   "name": "SBC_borrow_in_1",
+   "load_at": 0,
+   "program": [
+    38,
+    0
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 0,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 255,
+    "FLAGS": 50
+   }
+  },
+  {
+   "name": "SBC_no_borrow_in",
+   "load_at": 0,
+   "program": [
+    38,
+    0
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 0,
+    "FLAGS": 4
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 5
+   }
+  },
+  {
+   "name": "INCA_FF_overflow",
+   "load_at": 0,
+   "program": [
+    40
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 255,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 37
+   }
+  },
+  {
+   "name": "DECA_00_borrow",
+   "load_at": 0,
+   "program": [
+    41
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 0,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 255,
+    "FLAGS": 50
+   }
+  },
+  {
+   "name": "INC_mem_FF",
+   "load_at": 0,
+   "program": [
+    46,
+    0,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    "A100"
+   ],
+   "init": {
+    "mem": {
+     "A100": 255
+    }
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 37
+   }
+  },
+  {
+   "name": "DEC_mem_00",
+   "load_at": 0,
+   "program": [
+    47,
+    0,
+    161
+   ],
+   "steps": 1,
+   "watch": [
+    "A100"
+   ],
+   "init": {
+    "mem": {
+     "A100": 0
+    }
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 50
+   }
+  },
+  {
+   "name": "INX_wrap",
+   "load_at": 0,
+   "program": [
+    42
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "X": 255
+   },
+   "expect_final": {
+    "X": 0,
+    "FLAGS": 1
+   }
+  },
+  {
+   "name": "DEX_wrap",
+   "load_at": 0,
+   "program": [
+    43
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "X": 0
+   },
+   "expect_final": {
+    "X": 255,
+    "FLAGS": 2
+   }
+  },
+  {
+   "name": "INY_wrap",
+   "load_at": 0,
+   "program": [
+    44
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "Y": 255
+   },
+   "expect_final": {
+    "Y": 0,
+    "FLAGS": 1
+   }
+  },
+  {
+   "name": "DEY_wrap",
+   "load_at": 0,
+   "program": [
+    45
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "Y": 0
+   },
+   "expect_final": {
+    "Y": 255,
+    "FLAGS": 2
+   }
+  },
+  {
+   "name": "CMP_less_sets_borrow_N",
+   "load_at": 0,
+   "program": [
+    64,
+    128
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 127,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 127,
+    "FLAGS": 26
+   }
+  },
+  {
+   "name": "CPX_equal",
+   "load_at": 0,
+   "program": [
+    66,
+    34
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "X": 34,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "X": 34,
+    "FLAGS": 5
+   }
+  },
+  {
+   "name": "CPY_greater",
+   "load_at": 0,
+   "program": [
+    67,
+    16
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "Y": 32,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "Y": 32,
+    "FLAGS": 4
+   }
+  },
+  {
+   "name": "BIT_Z_clear_N_from_operand",
+   "load_at": 0,
+   "program": [
+    59,
+    128
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 1,
+    "FLAGS": 29
+   },
+   "expect_final": {
+    "A": 1,
+    "FLAGS": 31
+   }
+  },
+  {
+   "name": "SHL_bit7_to_C",
+   "load_at": 0,
+   "program": [
+    54
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 128,
+    "FLAGS": 63
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 5
+   }
+  },
+  {
+   "name": "SHR_bit0_to_C",
+   "load_at": 0,
+   "program": [
+    55
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 1,
+    "FLAGS": 63
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 5
+   }
+  },
+  {
+   "name": "ROL_with_C_in",
+   "load_at": 0,
+   "program": [
+    56
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 128,
+    "FLAGS": 4
+   },
+   "expect_final": {
+    "A": 1,
+    "FLAGS": 4
+   }
+  },
+  {
+   "name": "ROR_with_C_in",
+   "load_at": 0,
+   "program": [
+    57
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "A": 1,
+    "FLAGS": 4
+   },
+   "expect_final": {
+    "A": 128,
+    "FLAGS": 6
+   }
+  },
+  {
+   "name": "JZ_taken_forward",
+   "load_at": 0,
+   "program": [
+    68,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 1
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JZ_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    68,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 1
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JZ_not_taken",
+   "load_at": 0,
+   "program": [
+    68,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 62
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JNZ_taken_forward",
+   "load_at": 0,
+   "program": [
+    69,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JNZ_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    69,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JNZ_not_taken",
+   "load_at": 0,
+   "program": [
+    69,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 63
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JC_taken_forward",
+   "load_at": 0,
+   "program": [
+    70,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 4
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JC_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    70,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 4
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JC_not_taken",
+   "load_at": 0,
+   "program": [
+    70,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 59
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JNC_taken_forward",
+   "load_at": 0,
+   "program": [
+    71,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JNC_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    71,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JNC_not_taken",
+   "load_at": 0,
+   "program": [
+    71,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 63
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JB_taken_forward",
+   "load_at": 0,
+   "program": [
+    72,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 16
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JB_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    72,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 16
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JB_not_taken",
+   "load_at": 0,
+   "program": [
+    72,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 47
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JNB_taken_forward",
+   "load_at": 0,
+   "program": [
+    73,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JNB_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    73,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JNB_not_taken",
+   "load_at": 0,
+   "program": [
+    73,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 63
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JN_taken_forward",
+   "load_at": 0,
+   "program": [
+    74,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 2
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JN_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    74,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 2
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JN_not_taken",
+   "load_at": 0,
+   "program": [
+    74,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 61
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JNN_taken_forward",
+   "load_at": 0,
+   "program": [
+    75,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JNN_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    75,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JNN_not_taken",
+   "load_at": 0,
+   "program": [
+    75,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 63
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JV_taken_forward",
+   "load_at": 0,
+   "program": [
+    76,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 8
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JV_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    76,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 8
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JV_not_taken",
+   "load_at": 0,
+   "program": [
+    76,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 55
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JNV_taken_forward",
+   "load_at": 0,
+   "program": [
+    77,
+    3,
+    145,
+    145,
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 5
+   }
+  },
+  {
+   "name": "JNV_taken_backward",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    77,
+    250
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 8,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "PC": 4
+   }
+  },
+  {
+   "name": "JNV_not_taken",
+   "load_at": 0,
+   "program": [
+    77,
+    5
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "FLAGS": 63
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "branch_negative_offset_backward_loop",
+   "load_at": 0,
+   "program": [
+    145,
+    145,
+    69,
+    253,
+    144
+   ],
+   "steps": 2,
+   "watch": [],
+   "init": {
+    "PC": 2,
+    "FLAGS": 2
+   },
+   "expect_final": {
+    "PC": 2
+   }
+  },
+  {
+   "name": "JMP_indirect_pointer",
+   "load_at": 0,
+   "program": [
+    81,
+    0,
+    160
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "mem": {
+     "A000": 32,
+     "A001": 0
+    }
+   },
+   "expect_final": {
+    "PC": 32
+   }
+  },
+  {
+   "name": "CALL_then_RET",
+   "load_at": 0,
+   "program": [
+    96,
+    16,
+    0,
+    144,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    1,
+    119,
+    97
+   ],
+   "steps": 3,
+   "watch": [],
+   "init": {},
+   "expect_final": {
+    "PC": 3,
+    "A": 119,
+    "SP": 65535
+   }
+  },
+  {
+   "name": "nested_CALL_RET",
+   "load_at": 0,
+   "program": [
+    96,
+    16,
+    0,
+    144,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    96,
+    32,
+    0,
+    97,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    145,
+    1,
+    51,
+    97
+   ],
+   "steps": 5,
+   "watch": [],
+   "init": {},
+   "expect_final": {
+    "PC": 3,
+    "A": 51,
+    "SP": 65535
+   }
+  },
+  {
+   "name": "PHA_PLA_roundtrip",
+   "load_at": 0,
+   "program": [
+    112,
+    113,
+    144
+   ],
+   "steps": 2,
+   "watch": [],
+   "init": {
+    "A": 165,
+    "FLAGS": 0
+   },
+   "expect_final": {
+    "A": 165,
+    "SP": 65535,
+    "FLAGS": 2
+   }
+  },
+  {
+   "name": "PHF_PLF_mask_upper_bits",
+   "load_at": 0,
+   "program": [
+    118,
+    1,
+    0,
+    119
+   ],
+   "steps": 3,
+   "watch": [],
+   "init": {
+    "FLAGS": 255
+   },
+   "expect_final": {
+    "FLAGS": 63,
+    "SP": 65535
+   }
+  },
+  {
+   "name": "stack_overflow_PHA",
+   "load_at": 0,
+   "program": [
+    112
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "SP": 40960,
+    "A": 17
+   },
+   "expect_final": {
+    "fault": "STACK_OVERFLOW",
+    "halted": true,
+    "SP": 40960
+   }
+  },
+  {
+   "name": "stack_overflow_PHA_last_valid",
+   "load_at": 0,
+   "program": [
+    112
+   ],
+   "steps": 1,
+   "watch": [
+    "A000"
+   ],
+   "init": {
+    "SP": 40961,
+    "A": 17
+   },
+   "expect_final": {
+    "fault": null,
+    "halted": false,
+    "SP": 40960
+   }
+  },
+  {
+   "name": "stack_overflow_CALL",
+   "load_at": 0,
+   "program": [
+    96,
+    0,
+    1
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "SP": 40961
+   },
+   "expect_final": {
+    "fault": "STACK_OVERFLOW",
+    "halted": true,
+    "SP": 40960
+   }
+  },
+  {
+   "name": "stack_underflow_PLA",
+   "load_at": 0,
+   "program": [
+    113
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "SP": 65535
+   },
+   "expect_final": {
+    "fault": "STACK_UNDERFLOW",
+    "halted": true,
+    "SP": 65535
+   }
+  },
+  {
+   "name": "stack_underflow_RET",
+   "load_at": 0,
+   "program": [
+    97
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "SP": 65535
+   },
+   "expect_final": {
+    "fault": "STACK_UNDERFLOW",
+    "halted": true,
+    "SP": 65535
+   }
+  },
+  {
+   "name": "invalid_opcode",
+   "load_at": 0,
+   "program": [
+    255
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {},
+   "expect_final": {
+    "fault": "INVALID_OPCODE:0xFF",
+    "halted": true,
+    "PC": 0
+   }
+  },
+  {
+   "name": "ABX_address_wrap_FFFF",
+   "load_at": 256,
+   "program": [
+    3,
+    255,
+    255
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 256,
+    "X": 1,
+    "mem": {
+     "0": 90
+    }
+   },
+   "expect_final": {
+    "A": 90
+   }
+  },
+  {
+   "name": "ABY_address_wrap_FFFF",
+   "load_at": 256,
+   "program": [
+    4,
+    255,
+    255
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 256,
+    "Y": 2,
+    "mem": {
+     "1": 107
+    }
+   },
+   "expect_final": {
+    "A": 107
+   }
+  },
+  {
+   "name": "IND_pointer_wrap_FFFF",
+   "load_at": 256,
+   "program": [
+    5,
+    255,
+    255
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 256,
+    "mem": {
+     "FFFF": 0,
+     "0": 162,
+     "A200": 124
+    }
+   },
+   "expect_final": {
+    "A": 124
+   }
+  },
+  {
+   "name": "ROM_write_ignored",
+   "load_at": 0,
+   "program": [
+    1,
+    85,
+    10,
+    0,
+    0
+   ],
+   "steps": 2,
+   "watch": [
+    "0"
+   ],
+   "init": {},
+   "expect_final": {
+    "watched": {
+     "0": 1
+    }
+   }
+  },
+  {
+   "name": "VRAM_write_ok",
+   "load_at": 0,
+   "program": [
+    1,
+    85,
+    10,
+    32,
+    128
+   ],
+   "steps": 2,
+   "watch": [
+    "8020"
+   ],
+   "init": {},
+   "expect_final": {
+    "watched": {
+     "8020": 85
+    }
+   }
+  },
+  {
+   "name": "unmapped_write_ignored",
+   "load_at": 0,
+   "program": [
+    1,
+    85,
+    10,
+    0,
+    149
+   ],
+   "steps": 2,
+   "watch": [
+    "9500"
+   ],
+   "init": {},
+   "expect_final": {
+    "watched": {
+     "9500": 0
+    }
+   }
+  },
+  {
+   "name": "IN_read_once_clears",
+   "load_at": 0,
+   "program": [
+    128,
+    128
+   ],
+   "steps": 2,
+   "watch": [],
+   "init": {
+    "key": 4
+   },
+   "expect_final": {
+    "A": 0,
+    "FLAGS": 1
+   }
+  },
+  {
+   "name": "OUT_to_VRAM",
+   "load_at": 0,
+   "program": [
+    1,
+    129,
+    129,
+    31,
+    128
+   ],
+   "steps": 2,
+   "watch": [
+    "801F"
+   ],
+   "init": {},
+   "expect_final": {
+    "watched": {
+     "801F": 129
+    }
+   }
+  },
+  {
+   "name": "frame_counter_ticks_at_10000",
+   "load_at": 0,
+   "program": [
+    145
+   ],
+   "steps": 1,
+   "watch": [
+    "9001"
+   ],
+   "init": {
+    "cycles": 9999,
+    "frame": 16
+   },
+   "expect_final": {
+    "cycles": 10000,
+    "watched": {
+     "9001": 17
+    }
+   }
+  },
+  {
+   "name": "frame_counter_wraps_FF",
+   "load_at": 0,
+   "program": [
+    145
+   ],
+   "steps": 1,
+   "watch": [
+    "9001"
+   ],
+   "init": {
+    "cycles": 9999,
+    "frame": 255
+   },
+   "expect_final": {
+    "cycles": 10000,
+    "watched": {
+     "9001": 0
+    }
+   }
+  },
+  {
+   "name": "PC_wrap_at_FFFF",
+   "load_at": 0,
+   "program": [
+    145
+   ],
+   "steps": 1,
+   "watch": [],
+   "init": {
+    "PC": 65535,
+    "mem": {
+     "FFFF": 145
+    }
+   },
+   "expect_final": {
+    "PC": 0
+   }
+  },
+  {
+   "name": "HLT_stays_halted",
+   "load_at": 0,
+   "program": [
+    1,
+    9,
+    144,
+    40
+   ],
+   "steps": 4,
+   "watch": [],
+   "init": {},
+   "expect_final": {
+    "A": 9,
+    "halted": true,
+    "PC": 3,
+    "cycles": 3
+   }
+  }
+ ]
+}
